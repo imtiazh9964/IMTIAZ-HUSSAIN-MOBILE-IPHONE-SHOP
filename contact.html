@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - Next Level Mobile</title>
+<style>
+/* =========================
+   GOOGLE FONT & RESET
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    background: #000000;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Background Effect */
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(0, 229, 255, 0.1), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255, 0, 204, 0.1), transparent 40%);
+    z-index: -1;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px 5%;
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(15px);
+    background: rgb(255, 81, 0);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 999;
+}
+
+nav a{
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover{
+    color: #00e5ff;
+    text-shadow: 0 0 10px #00e5ff;
+}
+
+/* =========================
+   HEADER SECTION
+========================= */
+.header-banner {
+    background: rgba(0, 0, 0, 0.8);
+    text-align: center;
+    padding: 30px 20px;
+    border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+.header-banner h1 {
+    font-size: 32px;
+    color: #00e5ff;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+}
+
+/* =========================
+   CONTACT CONTAINER
+========================= */
+.contact-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 30px;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Glassmorphism Cards */
+.contact-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.contact-card h2 {
+    font-size: 22px;
+    color: #00e5ff;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Info List */
+.info-item {
+    margin-bottom: 20px;
+}
+
+.info-item h4 {
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.info-item p {
+    font-size: 14px;
+    color: #ccc;
+    padding-left: 25px;
+}
+
+/* Form Styling */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group input, 
+.form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+    border-color: #00e5ff;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(45deg, #00e5ff, #0077ff);
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 229, 255, 0.3);
+}
+
+.submit-btn:hover {
+    background: linear-gradient(45deg, #ff00cc, #fc0202);
+    box-shadow: 0 5px 20px rgba(255, 0, 204, 0.5);
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer {
+    background: rgba(0, 0, 0, 0.85);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    padding: 25px 20px;
+    margin-top: 40px;
+}
+
+footer h3 {
+    color: #00e5ff;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+footer p {
+    font-size: 13px;
+    color: #aaa;
+    margin-bottom: 12px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.social-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.social-links a:hover {
+    color: #00e5ff;
+}
+
+.copyright {
+    font-size: 12px;
+    color: #777;
+}
+
+/* =========================
+   WHATSAPP FLOATING BUTTON
+========================= */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #25d366;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-float svg {
+    width: 35px;
+    height: 35px;
+    fill: #ffffff;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.15);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{
+    width: 8px;
+}
+::-webkit-scrollbar-thumb{
+    background: #00e5ff;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav>
+    <a href="home.html">Home</a>
+    <a href="mobile.html">Mobile</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="iphone.HTML">iPhone</a>
+    <a href="Apple AirPods .html">Apple AirPods</a>
+    <a href="loginpage.html">Login</a>
+    <a href="cart.html">Cart</a>
+</nav>
+
+<!-- Page Header Banner -->
+<div class="header-banner">
+    <h1>Contact Us</h1>
+</div>
+
+<!-- Main Contact Section -->
+<div class="contact-container">
+
+    <!-- Left Box: Contact Details -->
+    <div class="contact-card">
+        <h2>Our Contact Details</h2>
+        
+        <div class="info-item">
+            <h4>📍 Address:</h4>
+            <p>Karachi, Pakistan</p>
+        </div>
+
+        <div class="info-item">
+            <h4>📞 Phone:</h4>
+            <p>03142287024</p>
+        </div>
+
+        <div class="info-item">
+            <h4>✉️ Email:</h4>
+            <p>imtiazh9964@gmail.com</p>
+        </div>
+
+        <div class="info-item">
+            <h4>⏰ Monday - Saturday:</h4>
+            <p>09:00 AM - 09:00 PM</p>
+        </div>
+    </div>
+
+    <!-- Right Box: Send Message Form -->
+    <div class="contact-card">
+        <h2>Send Message</h2>
+        
+        <form class="contact-form" action="#" method="POST">
+            <div class="form-group">
+                <input type="text" placeholder="Your Name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" placeholder="Your Email" required>
+            </div>
+            <div class="form-group">
+                <input type="tel" placeholder="Phone Number" required>
+            </div>
+            <div class="form-group">
+                <textarea placeholder="Your Message" required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">Send Message</button>
+        </form>
+    </div>
+
+</div>
+
+<!-- Footer Section -->
+<footer>
+    <h3>Imtiaz Hussain Mobile</h3>
+    <p>Best Mobile Shop in Pakistan</p>
+    <div class="social-links">
+        <a href="https://www.instagram.com/jaffarh5566/">Instagram</a> |
+        <a href="https://wa.me/923142287024" target="_blank">WhatsApp</a> |
+        <a href="https://www.youtube.com/@jaffarhussain313">YouTube</a>
+    </div>
+    <div class="copyright">
+        © 2026 Imtiaz Hussain Mobile. All Rights Reserved.
+    </div>
+</footer>
+
+<!-- Gol WhatsApp Floating Button -->
+<a href="https://wa.me/923142287024" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32">
+        <path d="M16 2a13.9 13.9 0 0 0-12 20.9L2 29.8l7.1-1.9A13.9 13.9 0 1 0 16 2zm0 25.5a11.6 11.6 0 0 1-5.9-1.6l-.4-.2-4.4 1.2 1.2-4.3-.3-.4A11.6 11.6 0 1 1 16 27.5zm6.4-8.7c-.3-.2-2-.1-2.3 1.1s-.6 1.3-.9 1.4-.6.1-1-.1a12.8 12.8 0 0 1-3.7-2.3 14 14 0 0 1-2.6-3.2c-.2-.4 0-.6.1-.8l.6-.7c.2-.2.2-.4.1-.6s-.9-2.3-1.3-3.1c-.3-.8-.7-.7-1-.7h-.8a1.6 1.6 0 0 0-1.2.6 5 5 0 0 0-1.5 3.7 8.7 8.7 0 0 0 1.8 4.6A19.8 19.8 0 0 0 16 23.3a8 8 0 0 0 3.7.2 4.4 4.4 0 0 0 2.9-2 3.6 3.6 0 0 0 .2-2.7z"/>
+    </svg>
+</a>
+
+</body>
+</html>

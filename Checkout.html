@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | Imtiaz hussain mobile shop</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f8f9fa;
+}
+
+header{
+    background:#464445;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:30px;
+}
+
+.form-box,
+.summary{
+    background:#fff;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+}
+
+h2{
+    color:#000;
+    margin-bottom:20px;
+}
+
+input,
+select{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ddd;
+    border-radius:8px;
+    font-size:16px;
+}
+
+.payment label{
+    display:block;
+    margin:10px 0;
+}
+
+.summary .item{
+    display:flex;
+    justify-content:space-between;
+    margin:12px 0;
+}
+
+.total{
+    border-top:2px solid #ddd;
+    padding-top:15px;
+    font-size:20px;
+    font-weight:bold;
+    color:#000000;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    border:none;
+    background:#000000;
+    color:white;
+    font-size:18px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#4d4c4c;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#161616;
+    color:white;
+    margin-top:30px;
+}
+
+@media(max-width:768px){
+    .container{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>📱 Imtiaz hussain mobile shop - Checkout</h1>
+</header>
+
+<div class="container">
+
+<div class="form-box">
+
+<h2>Billing Details</h2>
+
+<form>
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="email" placeholder="Email Address" required>
+
+<input type="tel" placeholder="Phone Number" required>
+
+<input type="text" placeholder="Street Address" required>
+
+<input type="text" placeholder="City" required>
+
+<select required>
+<option>Select Province</option>
+<option>Sindh</option>
+<option>Punjab</option>
+<option>KPK</option>
+<option>Balochistan</option>
+<option>Gilgit Baltistan</option>
+</select>
+
+<input type="text" placeholder="Postal Code">
+
+<h2>Payment Method</h2>
+
+<div class="payment">
+
+<label>
+<input type="radio" name="payment" checked>
+Cash on Delivery
+</label>
+
+<label>
+<input type="radio" name="payment">
+Debit / Credit Card
+</label>
+
+<label>
+<input type="radio" name="payment">
+EasyPaisa
+</label>
+
+<label>
+<input type="radio" name="payment">
+JazzCash
+</label>
+
+</div>
+
+<button type="submit">
+Place Order
+</button>
+
+</form>
+
+
+
+<footer>
+© 2026 Imtiaz hussain iphone Shop | Secure Checkout
+</footer>
+<script>
+
+let item = JSON.parse(localStorage.getItem("checkoutItem"));
+
+if(item){
+
+    document.getElementById("orderSummary").innerHTML = `
+    
+    <div class="item">
+        <span>${item.name}</span>
+        <span>$${item.price}</span>
+    </div>
+
+    `;
+
+    document.getElementById("totalPrice").innerHTML =
+    "Total : $" + item.price;
+
+}
+else{
+
+    document.getElementById("orderSummary").innerHTML =
+    "<p>No item selected</p>";
+
+    document.getElementById("totalPrice").innerHTML =
+    "Total : $0";
+
+}
+
+</script>
+</body>
+</html>

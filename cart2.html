@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart - Next Level Mobile</title>
+
+<!-- Google Font & Font Awesome -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: #080810;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+header{
+    background: rgb(255, 72, 0);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+    padding: 12px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a{
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.hero-title{
+    text-align: center;
+    padding: 30px 20px 10px;
+}
+
+.hero-title h1{
+    font-size: 32px;
+    background: linear-gradient(90deg, #00e5ff, #ff00cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.cart-container{
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto 50px;
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.product-list{
+    flex: 2;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card{
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 15px;
+    text-align: center;
+}
+
+.price{
+    color: #00e5ff;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 8px 0 12px;
+}
+
+.btn-cart{
+    padding: 8px 16px;
+    background: linear-gradient(135deg, #00e5ff 0%, #7000ff 100%);
+    color: #fff;
+    border-radius: 20px;
+    border: none;
+    cursor: pointer;
+    font-size: 12px;
+    width: 100%;
+}
+
+.cart-summary{
+    flex: 1;
+    min-width: 280px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 20px;
+    height: fit-content;
+}
+
+.cart-summary h2{
+    color: #00e5ff;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+}
+
+.cart-item-row{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 14px;
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px 12px;
+    border-radius: 8px;
+}
+
+.summary-row{
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+    font-size: 15px;
+}
+
+.btn-clear{
+    width: 100%;
+    padding: 10px;
+    background: rgba(255, 0, 100, 0.2);
+    border: 1px solid #ff0064;
+    color: #ff0064;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.btn-clear:hover{
+    background: #ff0064;
+    color: #fff;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="mobile.html">Mobile</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="iphone.HTML">iPhone</a>
+        <a href="Apple AirPods .html">Apple AirPods</a>
+        <a href="loginpage.html">Login</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<div class="hero-title">
+    <h1>Next Level Mobile</h1>
+    <p>Shopping Cart & Checkout</p>
+</div>
+
+<div class="cart-container">
+    <div class="product-list">
+        <div class="card">
+            <h3>iPhone 12</h3>
+            <p class="price">PKR 145,000</p>
+            <button class="btn-cart" onclick="addToCart('iPhone 12', 145000)">Add To Cart</button>
+        </div>
+        <div class="card">
+            <h3>iPhone 13</h3>
+            <p class="price">PKR 185,000</p>
+            <button class="btn-cart" onclick="addToCart('iPhone 13', 185000)">Add To Cart</button>
+        </div>
+        <div class="card">
+            <h3>iPhone 14 Pro</h3>
+            <p class="price">PKR 270,000</p>
+            <button class="btn-cart" onclick="addToCart('iPhone 14 Pro', 270000)">Add To Cart</button>
+        </div>
+    </div>
+
+    <div class="cart-summary">
+        <h2>Shopping Cart</h2>
+        <div id="cartItemsList"></div>
+        <div class="summary-row">
+            <span>Total Items:</span>
+            <span id="totalItems">0</span>
+        </div>
+        <div class="summary-row">
+            <span>Total Price:</span>
+            <span id="totalPrice" style="color:#00e5ff; font-weight:bold;">PKR 0</span>
+        </div>
+        <button class="btn-clear" onclick="clearCart()">Clear Cart</button>
+    </div>
+</div>
+
+<script>
+function addToCart(title, price) {
+    let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+    cart.push({ title: title, price: price });
+    localStorage.setItem('cartItems', JSON.stringify(cart));
+    renderCart();
+}
+
+function renderCart() {
+    let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+    let itemsList = document.getElementById('cartItemsList');
+    let totalItems = document.getElementById('totalItems');
+    let totalPrice = document.getElementById('totalPrice');
+
+    itemsList.innerHTML = '';
+    let total = 0;
+
+    cart.forEach(item => {
+        total += item.price;
+        let div = document.createElement('div');
+        div.className = 'cart-item-row';
+        div.innerHTML = `<span>${item.title}</span> <span>PKR ${item.price.toLocaleString()}</span>`;
+        itemsList.appendChild(div);
+    });
+
+    totalItems.innerText = cart.length;
+    totalPrice.innerText = 'PKR ' + total.toLocaleString();
+}
+
+function clearCart() {
+    localStorage.removeItem('cartItems');
+    renderCart();
+}
+
+window.onload = renderCart;
+</script>
+
+</body>
+</html>

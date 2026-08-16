@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apple AirPods - Next Level Mobile</title>
+<style>
+/* =========================
+   GOOGLE FONT & RESET
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    background: #0b0c10;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Effect */
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(0, 229, 255, 0.1), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255, 0, 204, 0.1), transparent 40%);
+    z-index: -1;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px 5%;
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(15px);
+    background: rgb(255, 81, 0);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 999;
+}
+
+nav a{
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover{
+    color: #00e5ff;
+    text-shadow: 0 0 10px #00e5ff;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero{
+    padding: 50px 20px 30px;
+    text-align: center;
+}
+
+.hero h1{
+    font-size: 32px;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.hero p{
+    font-size: 14px;
+    color: #ccc;
+    margin-bottom: 20px;
+}
+
+.section-title{
+    text-align: center;
+    font-size: 28px;
+    color: #00e5ff;
+    text-transform: capitalize;
+    margin-bottom: 40px;
+    text-shadow: 0 0 10px rgba(0, 229, 255, 0.4);
+}
+
+/* =========================
+   PRODUCTS GRID
+========================= */
+.products{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    padding: 0 8% 60px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.card{
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 229, 255, 0.3);
+}
+
+.card img{
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    margin-bottom: 15px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.card-content h3{
+    font-size: 18px;
+    color: #00e5ff;
+    margin-bottom: 8px;
+}
+
+.price{
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.card button{
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(45deg, #00e5ff, #0077ff);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card button a{
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    display: block;
+    width: 100%;
+}
+
+.card button:hover{
+    background: linear-gradient(45deg, #ff00cc, #fc0202);
+}
+
+/* =========================
+   WHATSAPP FLOATING BUTTON
+========================= */
+.whatsapp-float{
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #25d366;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.whatsapp-float svg{
+    width: 35px;
+    height: 35px;
+    fill: #ffffff;
+}
+
+.whatsapp-float:hover{
+    transform: scale(1.15);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{
+    width: 8px;
+}
+::-webkit-scrollbar-thumb{
+    background: #00e5ff;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav>
+    <a href="home.html">Home</a>
+    <a href="mobile.html">Mobile</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="iphone.HTML">iPhone</a>
+    <a href="Apple AirPods .html">Apple AirPods</a>
+    <a href="loginpage.html">Login</a>
+    <a href="cart.html">Cart</a>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <h1>Imtiaz Hussain Mobile</h1>
+    <p>Mobile Accessories Collection</p>
+</section>
+
+<h2 class="section-title">Apple AirPods</h2>
+
+<!-- Products Grid -->
+<section class="products">
+
+    <div class="card">
+        <img src="Apple AirPods w colour.webp" alt="AirPods">
+        <div class="card-content">
+            <h3>AirPods</h3>
+            <p class="price">Rs. 4,999</p>
+            <button><a href="checkout.html">Add To Cart</a></button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="prime airbuta black.jpg" alt="AirPods">
+        <div class="card-content">
+            <h3>AirPods</h3>
+            <p class="price">Rs. 3,499</p>
+            <button><a href="checkout.html">Add To Cart</a></button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="Apple AirPods Pro.jfif" alt="Apple AirPods Max">
+        <div class="card-content">
+            <h3>Apple AirPods</h3>
+            <p class="price">Rs. 1,999</p>
+            <button><a href="checkout.html">Add To Cart</a></button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="Apple AirPods grr.jfif" alt="Apple AirPods">
+        <div class="card-content">
+            <h3>Apple AirPods</h3>
+            <p class="price">Rs. 999</p>
+            <button><a href="checkout.html">Add To Cart</a></button>
+        </div>
+    </div>
+
+</section>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/923142287024" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32">
+        <path d="M16 2a13.9 13.9 0 0 0-12 20.9L2 29.8l7.1-1.9A13.9 13.9 0 1 0 16 2zm0 25.5a11.6 11.6 0 0 1-5.9-1.6l-.4-.2-4.4 1.2 1.2-4.3-.3-.4A11.6 11.6 0 1 1 16 27.5zm6.4-8.7c-.3-.2-2-.1-2.3 1.1s-.6 1.3-.9 1.4-.6.1-1-.1a12.8 12.8 0 0 1-3.7-2.3 14 14 0 0 1-2.6-3.2c-.2-.4 0-.6.1-.8l.6-.7c.2-.2.2-.4.1-.6s-.9-2.3-1.3-3.1c-.3-.8-.7-.7-1-.7h-.8a1.6 1.6 0 0 0-1.2.6 5 5 0 0 0-1.5 3.7 8.7 8.7 0 0 0 1.8 4.6A19.8 19.8 0 0 0 16 23.3a8 8 0 0 0 3.7.2 4.4 4.4 0 0 0 2.9-2 3.6 3.6 0 0 0 .2-2.7z"/>
+    </svg>
+</a>
+
+</body>
+</html>

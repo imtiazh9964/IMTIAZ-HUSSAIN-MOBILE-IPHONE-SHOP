@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobile Shop</title>
+<style>
+/* =========================
+   GOOGLE FONT & RESET
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    background: #000000de;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Effect */
+body::before{
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(0, 229, 255, 0.1), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255, 0, 204, 0.1), transparent 40%);
+    z-index: -1;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+nav{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 15px 5%;
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(15px);
+    background: rgb(255, 60, 0);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 999;
+}
+
+nav a{
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+nav a:hover{
+    color: #00e5ff;
+    text-shadow: 0 0 10px #00e5ff;
+}
+
+/* =========================
+   HERO SECTION & LOGO
+========================= */
+.hero{
+    padding: 50px 20px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* Static Logo Style */
+.hero-logo-container {
+    margin-bottom: 20px;
+}
+
+.hero-logo {
+    max-width: 230px;
+    max-height: 200px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(0, 229, 255, 0.4));
+}
+
+.hero p{
+    max-width: 600px;
+    font-size: 16px;
+    color: #ccc;
+    margin-top: 10px;
+}
+
+/* =========================
+   SEARCH BAR
+========================= */
+.search{
+    width: 90%;
+    max-width: 500px;
+    margin: 20px auto 40px;
+    text-align: center;
+}
+
+.search input{
+    width: 100%;
+    height: 45px;
+    padding: 0 20px;
+    font-size: 16px;
+    border: 2px solid #00e5ff;
+    border-radius: 25px;
+    outline: none;
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+    transition: 0.3s;
+}
+
+.search input:focus{
+    box-shadow: 0 0 25px rgba(0, 229, 255, 0.5);
+}
+
+/* =========================
+   PRODUCTS GRID
+========================= */
+.products{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    padding: 0 8% 50px;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.card{
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 229, 255, 0.3);
+}
+
+.card img{
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.card-content h3{
+    font-size: 18px;
+    color: #00e5ff;
+    margin-bottom: 8px;
+}
+
+.price{
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.card button{
+    width: 100%;
+    padding: 10px 0;
+    border: none;
+    border-radius: 20px;
+    background: linear-gradient(45deg, #00e5ff, #0077ff);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card button a{
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    display: block;
+    width: 100%;
+}
+
+.card button:hover{
+    background: linear-gradient(45deg, #ff00cc, #fc0202);
+}
+
+/* =========================
+   CONTACT & MAP SECTION
+========================= */
+.contact{
+    text-align: center;
+    padding: 40px 20px 20px;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+.contact h2{
+    color: #00e5ff;
+    margin-bottom: 10px;
+}
+
+.map-section{
+    padding: 30px 20px 50px;
+    background: rgba(0, 0, 0, 0.5);
+    text-align: center;
+}
+
+.map-section h2{
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.map-container{
+    max-width: 600px;
+    width: 100%;
+    height: 300px;
+    margin: 0 auto;
+    border-radius: 15px;
+    overflow: hidden;
+    border: 2px solid #00e5ff;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+.map-container iframe{
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* =========================
+   WHATSAPP FLOATING BUTTON
+========================= */
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #25d366;
+    border-radius: 50%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    text-decoration: none;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.whatsapp-float svg {
+    width: 35px;
+    height: 35px;
+    fill: #ffffff;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.15);
+    box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar{
+    width: 8px;
+}
+::-webkit-scrollbar-thumb{
+    background: #00e5ff;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav>
+    <a href="home.html">Home</a>
+    <a href="mobile.html">Mobile</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="iphone.HTML">iPhone</a>
+    <a href="Apple AirPods .html">Apple AirPods</a>
+    <a href="loginpage.html">Login</a>
+    <a href="cart.html">Cart</a>
+</nav>
+
+<!-- Hero Section with Static Logo -->
+<section class="hero">
+    <div class="hero-logo-container">
+        <a href="index.html">
+            <img src="imtiaz hussain logo.png" alt="Imtiaz Hussain Logo" class="hero-logo">
+        </a>
+    </div>
+
+    <p>Best Prices - Fast Delivery - Original Products</p>
+</section>
+
+<!-- Search Section -->
+<div class="search">
+    <input type="text" id="search" placeholder="Search Mobile...">
+</div>
+
+<!-- Products Grid -->
+<section class="products">
+
+    <div class="card">
+        <img src="iphon12.png" alt="iPhone 12">
+        <div class="card-content">
+            <h3>iPhone 12</h3>
+            <p class="price">Rs. 65,000</p>
+            <button><a href="checkout.html">Add To Cart</a></button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="iphon13.png" alt="iPhone 13">
+        <div class="card-content">
+            <h3>iPhone 13</h3>
+            <p class="price">Rs. 280,000</p>
+            <button><a href="checkout.html">Add To Cart</a></button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="iphon14.png" alt="iPhone 14">
+        <div class="card-content">
+            <h3>iPhone 14</h3>
+            <p class="price">Rs. 180,000</p>
+            <button><a href="checkout.html">Add To Cart</a></button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="iphon15.png" alt="iPhone 15">
+        <div class="card-content">
+            <h3>iPhone 15</h3>
+            <p class="price">Rs. 180,000</p>
+            <button><a href="checkout.html">Add To Cart</a></button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="iphon16.png" alt="iPhone 16">
+        <div class="card-content">
+            <h3>iPhone 16</h3>
+            <p class="price">Rs. 225,000</p>
+            <button><a href="checkout.html">Add To Cart</a></button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="iphon17.png" alt="iPhone 17">
+        <div class="card-content">
+            <h3>iPhone 17</h3>
+            <p class="price">Rs. 334,999</p>
+            <button><a href="checkout.html">Add To Cart</a></button>
+        </div>
+    </div>
+    <div class="card">
+        <img src="Apple AirPods w colour.webp" alt="AirPods">
+        <div class="card-content">
+            <h3>AirPods</h3>
+            <p class="price">Rs. 4,999</p>
+            <button><a href="checkout.html">Add To Cart</a></button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="prime airbuta black.jpg" alt="AirPods">
+        <div class="card-content">
+            <h3>AirPods</h3>
+            <p class="price">Rs. 3,499</p>
+            <button><a href="checkout.html">Add To Cart</a></button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="Apple AirPods Pro.jfif" alt="Apple AirPods Max">
+        <div class="card-content">
+            <h3>Apple AirPods</h3>
+            <p class="price">Rs. 1,999</p>
+            <button><a href="checkout.html">Add To Cart</a></button>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="Apple AirPods grr.jfif" alt="Apple AirPods">
+        <div class="card-content">
+            <h3>Apple AirPods</h3>
+            <p class="price">Rs. 999</p>
+            <button><a href="checkout.html">Add To Cart</a></button>
+        </div>
+    </div>
+
+</section>
+
+<!-- Contact Section -->
+<section class="contact">
+    <h2>Contact Us</h2>
+    <p>Phone: 03142287024</p>
+    <p>Email: imtiazh9964@gmail.com</p>
+</section>
+
+<!-- Map Section -->
+<section class="map-section">
+    <h2>📍 Our Location</h2>
+    <div class="map-container">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3018.1534327359527!2d67.04068557443448!3d24.99556173984005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb3418ae0b6a69b%3A0xb6091e8032d47e78!2sJAFFAR%20LUXURY%20ABAYA!5e1!3m2!1sen!2s!4v1785073318325!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+</section>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/923142287024" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32">
+        <path d="M16 2a13.9 13.9 0 0 0-12 20.9L2 29.8l7.1-1.9A13.9 13.9 0 1 0 16 2zm0 25.5a11.6 11.6 0 0 1-5.9-1.6l-.4-.2-4.4 1.2 1.2-4.3-.3-.4A11.6 11.6 0 1 1 16 27.5zm6.4-8.7c-.3-.2-2-.1-2.3 1.1s-.6 1.3-.9 1.4-.6.1-1-.1a12.8 12.8 0 0 1-3.7-2.3 14 14 0 0 1-2.6-3.2c-.2-.4 0-.6.1-.8l.6-.7c.2-.2.2-.4.1-.6s-.9-2.3-1.3-3.1c-.3-.8-.7-.7-1-.7h-.8a1.6 1.6 0 0 0-1.2.6 5 5 0 0 0-1.5 3.7 8.7 8.7 0 0 0 1.8 4.6A19.8 19.8 0 0 0 16 23.3a8 8 0 0 0 3.7.2 4.4 4.4 0 0 0 2.9-2 3.6 3.6 0 0 0 .2-2.7z"/>
+    </svg>
+</a>
+
+<!-- Scripts -->
+<script>
+// Search Filter Script
+const search = document.getElementById("search");
+search.addEventListener("keyup", function(){
+    let value = search.value.toLowerCase();
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        let text = card.innerText.toLowerCase();
+        card.style.display = text.includes(value) ? "flex" : "none";
+    });
+});
+</script>
+
+</body>
+</html>

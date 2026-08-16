@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products - Next Level Mobile</title>
+
+<!-- Google Font & Font Awesome for Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: #080810;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Background Glowing Effect */
+body::before{
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: 
+        radial-gradient(circle at 15% 20%, rgba(0, 229, 255, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(255, 0, 204, 0.12), transparent 40%);
+    z-index: -1;
+}
+
+/* Header & Nav Centered (Logo Removed) */
+header{
+    background: rgb(255, 102, 0);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgb(242, 243, 243);
+    padding: 12px 6%;
+    display: flex;
+    justify-content: center; /* Centered Navbar */
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    color: #ffffff;
+}
+
+nav ul{
+    list-style: none;
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav ul a{
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul a:hover{
+    color: #00e5ff;
+    text-shadow: 0 0 8px #00e5ff;
+}
+
+/* Hero Section */
+.hero-title{
+    text-align: center;
+    padding: 30px 20px 10px;
+}
+
+.hero-title h1{
+    font-size: 32px;
+    background: linear-gradient(90deg, #00e5ff, #ff00cc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 5px;
+}
+
+.hero-title p{
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* Search Bar */
+.search-box{
+    width: 90%;
+    max-width: 450px;
+    margin: 15px auto 30px;
+}
+
+.search-box input{
+    width: 100%;
+    padding: 10px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1.5px solid #00e5ff;
+    border-radius: 25px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+    transition: 0.3s;
+}
+
+.search-box input:focus{
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Grid & Compact Cards */
+.products{
+    width: 92%;
+    max-width: 1300px;
+    margin: 0 auto 50px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.card{
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover{
+    transform: translateY(-5px);
+    border-color: #00e5ff;
+    box-shadow: 0 8px 25px rgba(0, 229, 255, 0.3);
+}
+
+.card img{
+    width: 100%;
+    height: 160px;
+    object-fit: contain;
+    margin-bottom: 10px;
+    transition: 0.3s;
+}
+
+.card:hover img{
+    transform: scale(1.05);
+}
+
+.card h2{
+    font-size: 16px;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.price{
+    color: #00e5ff;
+    font-size: 16px;
+    font-weight: 700;
+    margin: 6px 0 10px;
+}
+
+.btn-group{
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+/* Extra Small & Sleek Buy Now Button matching price width */
+.btn{
+    display: inline-block;
+    padding: 5px 18px;
+    text-decoration: none;
+    background: linear-gradient(45deg, #00e5ff, #0077ff);
+    color: white;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: 0.3s;
+    box-shadow: 0 0 8px rgba(0, 229, 255, 0.3);
+}
+
+.btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(0, 229, 255, 0.6);
+}
+
+/* FLOATING ROUND WHATSAPP BUTTON */
+.whatsapp-float{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    background-color: #25d366;
+    color: #fff;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 26px;
+    box-shadow: 0px 4px 15px rgba(37, 211, 102, 0.5);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.whatsapp-float:hover{
+    transform: scale(1.1);
+    box-shadow: 0px 6px 20px rgba(37, 211, 102, 0.8);
+    color: #fff;
+}
+
+/* Footer */
+footer{
+    background: rgba(5, 5, 10, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    padding: 30px 20px;
+    color: #888;
+    font-size: 13px;
+}
+
+footer h3{
+    color: #00e5ff;
+    margin-bottom: 8px;
+    font-size: 18px;
+}
+
+/* Responsive */
+@media(max-width: 768px){
+    header{
+        padding: 10px;
+    }
+    nav ul a{
+        font-size: 13px;
+    }
+    .hero-title h1{
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <ul>
+    <a href="home.html">Home</a>
+    <a href="mobile.html">Mobile</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="iphone.HTML">iPhone</a>
+    <a href="Apple AirPods .html">Apple AirPods</a>
+    <a href="loginpage.html">Login</a>
+    <a href="cart.html">Cart</a>
+        </ul>
+    </nav>
+</header>
+
+<div class="hero-title">
+    <h1>Imtiaz Hussain Mobile</h1>
+    <p>Latest Smartphones in Pakistan</p>
+</div>
+
+<!-- Search Bar -->
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="🔍 Search Mobile Models...">
+</div>
+
+<section class="products">
+
+    <div class="card">
+        <img src="iphon12.png" alt="iPhone 12 Pro Max">
+        <div>
+            <h2>iPhone 12 Pro Max</h2>
+            <p class="price">Rs. 569,999</p>
+        </div>
+        <div class="btn-group">
+            <a href="order.html" class="btn">Buy Now</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="iphon13.png" alt="iPhone 13 Pro Max">
+        <div>
+            <h2>iPhone 13 Pro Max</h2>
+            <p class="price">Rs. 459,999</p>
+        </div>
+        <div class="btn-group">
+            <a href="order.html" class="btn">Buy Now</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="iphon14.png" alt="iPhone 14 Pro Max">
+        <div>
+            <h2>iPhone 14 Pro Max</h2>
+            <p class="price">Rs. 439,999</p>
+        </div>
+        <div class="btn-group">
+            <a href="order.html" class="btn">Buy Now</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="iphon15.png" alt="iPhone 15 Pro Max">
+        <div>
+            <h2>iPhone 15 Pro Max</h2>
+            <p class="price">Rs. 289,999</p>
+        </div>
+        <div class="btn-group">
+            <a href="order.html" class="btn">Buy Now</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="iphon16.png" alt="iPhone 16 Pro Max">
+        <div>
+            <h2>iPhone 16 Pro Max</h2>
+            <p class="price">Rs. 334,999</p>
+        </div>
+        <div class="btn-group">
+            <a href="order.html" class="btn">Buy Now</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <img src="iphon17.png" alt="iPhone 17 Pro Max">
+        <div>
+            <h2>iPhone 17 Pro Max</h2>
+            <p class="price">Rs. 380,000</p>
+        </div>
+        <div class="btn-group">
+            <a href="order.html" class="btn">Buy Now</a>
+        </div>
+    </div>
+
+</section>
+
+<!-- FLOATING ROUND WHATSAPP BUTTON -->
+<a href="https://wa.me/923142287024?text=Hello%20Next%20Level%20Mobile,%20I%20have%20an%20inquiry" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<footer>
+    <h3>Imtiaz Hussain Mobile</h3>
+    <p>📍 Karachi, Pakistan</p>
+    <p>📞 +92 314 2287024</p>
+    <p>📧 imtiazh9964@gmail.com</p>
+    <br>
+    <p>© 2026 Imtiaz Hussain Mobile. All Rights Reserved.</p>
+</footer>
+
+<!-- JavaScript for Live Search -->
+<script>
+const searchInput = document.getElementById('searchInput');
+const cards = document.querySelectorAll('.card');
+
+searchInput.addEventListener('keyup', function() {
+    const query = searchInput.value.toLowerCase().trim();
+
+    cards.forEach(card => {
+        const title = card.querySelector('h2').innerText.toLowerCase();
+        if (title.includes(query)) {
+            card.style.display = 'flex';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+});
+</script>
+
+</body>
+</html>

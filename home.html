@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IMTIAZ HUSSAIN MOBILE SHOP</title>
+
+<!-- Google Font & Font Awesome -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    background: #080810;
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before{
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: 
+        radial-gradient(circle at 15% 20%, rgba(0, 229, 255, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(255, 0, 204, 0.12), transparent 40%);
+    z-index: -1;
+}
+
+header{
+    background: rgb(255, 72, 0);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0, 229, 255, 0.2);
+    padding: 12px 5%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+nav a{
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover{
+    color: #00e5ff;
+    text-shadow: 0 0 8px #00e5ff;
+}
+
+.hero{
+    padding: 40px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hero-logo-img{
+    max-width: 280px;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: 15px;
+    filter: brightness(1.2) contrast(1.1) drop-shadow(0 0 15px rgba(0, 229, 255, 0.3));
+}
+
+.section{
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.products{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 240px));
+    gap: 20px;
+    justify-content: center;
+}
+
+.card{
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card:hover{
+    transform: translateY(-4px);
+    border-color: #00e5ff;
+    box-shadow: 0 6px 20px rgba(0, 229, 255, 0.2);
+}
+
+.card img{
+    width: 100%;
+    height: 140px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+.card-content h3{
+    font-size: 15px;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.price{
+    color: #00e5ff;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 4px 0 12px;
+}
+
+.btn-cart{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px 16px;
+    background: linear-gradient(135deg, #00e5ff 0%, #7000ff 100%);
+    color: #ffffff;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3);
+    border: none;
+    cursor: pointer;
+}
+
+.btn-cart:hover{
+    background: linear-gradient(135deg, #ff00cc 0%, #3300ff 100%);
+    box-shadow: 0 6px 20px rgba(255, 0, 204, 0.5);
+    transform: translateY(-2px);
+}
+
+.whatsapp-float{
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 48px;
+    height: 48px;
+    background-color: #25d366;
+    color: #fff;
+    border-radius: 50px;
+    font-size: 24px;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+footer{
+    background: rgba(5, 5, 10, 0.95);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    padding: 25px 15px;
+    color: #888;
+    font-size: 12px;
+    margin-top: 40px;
+}
+
+footer h2{
+    color: #00e5ff;
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="mobile.html">Mobile</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="iphone.HTML">iPhone</a>
+        <a href="Apple AirPods .html">Apple AirPods</a>
+        <a href="loginpage.html">Login</a>
+        <a href="cart.html">Cart</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <img src="imtiaz hussain logo.png" alt="IMTIAZ HUSSAIN LOGO" class="hero-logo-img">
+</section>
+
+<section class="section">
+     <div class="products">
+
+        <div class="card">
+            <img src="iphon12.png" alt="iPhone 16 Pro Max">
+            <div class="card-content">
+                <h3>iPhone 12 Pro Max</h3>
+                <p class="price">PKR 549,999</p>
+                <button class="btn-cart" onclick="addToCart('iPhone 16 Pro Max', 549999)">
+                    <i class="fa-solid fa-cart-shopping"></i> Add To Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="iphon13.png">
+            <div class="card-content">
+                <h3>iphone 13 pro Max</h3>
+                <p class="price">PKR 459,999</p>
+                <button class="btn-cart" onclick="addToCart('Samsung S25 Ultra', 459999)">
+                    <i class="fa-solid fa-cart-shopping"></i> Add To Cart
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="IPHON15.png" alt="iPhone 15">
+            <div class="card-content">
+                <h3>iPhone 15</h3>
+                <p class="price">PKR 289,999</p>
+                <button class="btn-cart" onclick="addToCart('iPhone 15', 289999)">
+                    <i class="fa-solid fa-cart-shopping"></i> Add To Cart
+                </button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<a href="https://wa.me/923142287024?text=Hello%20Imtiaz%20Hussain%20Mobile%20Shop" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<footer>
+    <h2>IMTIAZ HUSSAIN MOBILE SHOP</h2>
+    <p>Your Trusted Mobile Shop</p>
+    <p style="margin-top:8px;">© 2026 Imtiaz Hussain Mobile. All Rights Reserved.</p>
+</footer>
+
+<script>
+function addToCart(title, price) {
+    let cart = JSON.parse(localStorage.getItem('cartItems')) || [];
+    cart.push({ title: title, price: price });
+    localStorage.setItem('cartItems', JSON.stringify(cart));
+    window.location.href = 'cart.html';
+}
+</script>
+
+</body>
+</html>
